@@ -75,3 +75,26 @@ A Server provides access to a memory cell containing a primitive value which can
 
 
 # Lock
+
+A Server provides clients with lease tokens, that can be used to end a lease. While their lease is active, they have exclusive access to some other resource.
+
+## Messages
+
+- ClientLockReq
+- ServerLockAck(t)
+- ClientReleaseReq(t)
+- ServerReleaseOK
+- ServerReleaseFail
+
+## Protocol
+
+The server must maintain the next available lease token, as well as the currently highest served lease.
+
+    ServerState(t,n) --ClientLockReq--> ServerState(t+1,n), ServerLockAck(t)
+                     --ClientReleaseReq(m), m > n--> ServerState(t, m), ServerReleaseOK
+                     --ClientReleaseReq(m), m <= n--> ServerState(t, n), ServerReleaseFail
+
+## Properties
+
+  - The state of the server is monotonically increasing
+  - At any point in time, ServerState(t, n) satisfies t > n.
