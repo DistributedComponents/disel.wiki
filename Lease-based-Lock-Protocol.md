@@ -54,10 +54,24 @@ In a setting where defensive behaviour and fault tolerance is desired, the propo
 
   1. has a time-out
   2. issues a fencing token for proof of lease-hold
-  3. 
 
 The challenge, from a DiSeL perspective is to see if such a scenario can be built, and to what extent it could be built by _composing_ existing, separate protocols for a resource and a locking mechanism.
 
-# Resource Protocol
+# Resource
 
-# Lock Protocol
+A Server provides access to a memory cell containing a primitive value which can be read or written. 
+
+## Messages
+
+- ClientRead
+- ClientWrite(n)
+- ServerReadAck(n)
+- ServerWriteAck
+
+## Protocol
+
+    ServerState(n). --ClientRead--> ServerState(n), ServerReadAck(n)
+                    --ClientWrite(m)--> ServerState(m), ServerWriteAck
+
+
+# Lock
