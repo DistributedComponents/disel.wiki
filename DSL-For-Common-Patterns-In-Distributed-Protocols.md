@@ -107,8 +107,11 @@ So, this went and became a higher order spec, but perhaps there are ways around 
 # Scratch Area - Ignore
 
 In general, the shape is as follows:
-    
-    RPC (ClientState ServerState ClientContext : Type) : ReqType -> AnsType {
+   
+    type ClientState
+    type ServerState
+
+    RPC : ReqType -> AnsType {
        client_transition : ClientState -> Maybe (ReqType, ClientContext)
        client_receive : AnsType -> ClientContext -> ClientState
        server_transition : ReqType -> ServerState -> Maybe (AnsType, ServerState)
