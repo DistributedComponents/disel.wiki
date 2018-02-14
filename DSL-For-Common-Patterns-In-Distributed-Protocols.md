@@ -10,4 +10,4 @@ Conceivably we can invent a notation for describing such a system of communicati
 
 ## Example
 
-As part of the Lease based locking 
+As part of the Lease based locking protocol, a resource guarded by a lock must verify the sequence number offered by a client to be the active sequence number. So we can specify this 'transaction' as an RPC, invoked by the resource 'on' the lock.
