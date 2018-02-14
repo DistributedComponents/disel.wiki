@@ -54,7 +54,56 @@ The server side is similar: upon receiving the sequence number, we model whether
       server_transition : Nat -> SState -> Maybe (Bool, SState)
       server_transition n ss =
         match outstanding_requests ss, held_token ss with
-          | (IsActive, [t], from) \+ oreqs, Just t' ->
+          | (IsActiveRequest, [t], from) \+ oreqs, Just t' ->
               Just (t == t', ss { outstanding_requests <- ore's }
           | _ -> Nothing
     } 
+
+This RPC pattern involves a total of 4 transitions and two messages.
+
+  * client_send_is_active_request
+  * server_receive_is_active_request
+  * server_send_is_active_response
+  * client_receive_is_active_response
+
+Messages are defined as follows:
+
+     IsActiveRequest(Nat)
+     IsActiveResponse(Bool)
+
+We can then give the following pre- and post-conditions on the 4 transitions based on the above implementation in the DSL:
+
+    client_send_is_active_request - sender n, message m, receiver to
+    requires: n = Resource, 
+              to = Lock,
+              n >-> ls,
+              client_transition ls = Just (t, k),
+              m = (IsActiveRequest, [t])
+    ensures: n >-> BlockingOnIsActive(k)
+
+    server_receive_is_active_request - receiver n, message m, sender from
+    requires: n = Lock,
+              m = (IsActiveRequest, [t]),
+              n >-> ls, 
+              server_transition t ls = Just (ans, ls')
+    ensures: n >-> ReturnToIsActive(ans, ls', from)
+
+    server_send_is_active_response - sender n, message m, receiver to
+    requires: n = Lock,
+              to = Resource,
+              n >-> ReturnToIsActive(ans, ls', to),
+              m = (IsActiveResponse, [ans]),
+    ensures: n >-> ls'
+
+    client_receive_is_active_response - receiver n, message m, sender from
+    requires: n = Resource,
+              from = Lock,
+              n >-> BlockingOnIsActive(k)
+              m = (IsActiveResponse, [ans])
+    ensures: n >-> k ans
+ 
+So, this went and became a higher order spec, but perhaps there are ways around this. Manual defunctionalization? :p
+
+
+
+    
