@@ -76,7 +76,7 @@ We can then give the following pre- and post-conditions on the 4 transitions bas
     client_send_is_active_request - sender n, message m, receiver to
     requires: n = Resource, 
               to = Lock,
-              n >-> ls,
+              n >-> ls,
               client_transition ls = Just (t, k),
               m = (IsActiveRequest, [t])
     ensures: n >-> BlockingOnIsActive(k)
