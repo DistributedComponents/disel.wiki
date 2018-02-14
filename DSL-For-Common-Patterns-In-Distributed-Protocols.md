@@ -102,7 +102,7 @@ We can then give the following pre- and post-conditions on the 4 transitions bas
               m = (IsActiveResponse, [ans])
     ensures: n >-> k ans
  
-So, this went and became a higher order spec, but perhaps there are ways around this. Manual defunctionalization? :p
+So, this went and became a higher order spec, but perhaps there are ways around this. Manual defunctionalization?
 
 
 
