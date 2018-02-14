@@ -104,6 +104,39 @@ We can then give the following pre- and post-conditions on the 4 transitions bas
  
 So, this went and became a higher order spec, but perhaps there are ways around this. Manual defunctionalization?
 
+# Scratch Area - Ignore
+
+In general, the shape is as follows:
+    
+    RPC (ClientState ServerState ClientContext : Type) : ReqType -> AnsType {
+       client_transition : ClientState -> Maybe (ReqType, ClientContext)
+       client_receive : AnsType -> ClientContext -> ClientState
+       server_transition : ReqType -> ServerState -> Maybe (AnsType, ServerState)
+    }
+
+with transitions 
+ 
+    client_send_RPC_request - sender n, message m, receiver to
+    requires: n >-> ls,
+              client_transition ls = Just (req, ctx)
+              m = (RPCRequest, [req])
+    ensures: n >-> BlockingOnRPC(ctx)
+
+    server_receive_RPC_request - receiver n, message m, sender from
+    requires: m = (RPCRequest, [req]),
+              n >-> ls, 
+              server_transition req ls = Just (ans, ls')
+    ensures: n >-> ReturnToRPC(ans, ls', from)
+
+    server_send_is_active_response - sender n, message m, receiver to
+    requires: n >-> ReturnToRPC(ans, ls', to),
+              m = (RPCResponse, [ans]),
+    ensures: n >-> ls'
+
+    client_receive_is_active_response - receiver n, message m, sender from
+    requires: n >-> BlockingOnRPC(ctx)
+              m = (RPCResponse, [ans])
+    ensures: n >->  client_receive ctx ans
 
 
     
