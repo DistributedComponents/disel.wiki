@@ -1,8 +1,9 @@
 # DSL For Common Patterns In Distributed Protocols
 Two common patterns at the moment recur across the body of examples we have demonstrating the applicability of the DiSeL framework.
 
-  * A *2-way communication channel* in which one end asks a question and waits for the answer, and the other end does some upon receiving the question and computing the answer. In some sense this corresponds to a _remote procedure call_: we are interested in some property of another node, so invoke some code on it to obtain this information.
+  * A *2-way communication channel* in which one end asks a question and waits for the answer, and the other end does some work upon receiving the question and computing the answer. In some sense this corresponds to a _remote procedure call_: we are interested in some property of another node, so invoke some code on it to obtain this information.
   * A *1-way communication channel* in which one end notifies the other of some event occurring. In some sense this corresponds to an event-listener pattern.
+  * A *1-to-many broadcast* in which an initiator polls a designated quorum of receivers and waits for all of them to reply.
 
 Setting up an RPC in DiSeL requires a total of *4 separate* transitions to be defined, along with transformations on states, pre- and post-conditions and messages, etc. 
 
